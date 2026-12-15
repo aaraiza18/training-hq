@@ -201,7 +201,8 @@ section[hidden],.card[hidden],.lock[hidden],.more[hidden]{display:none}
   <div class="title"><div><small id="p-sub">Trends</small><h1>Progress</h1></div></div>
   <div class="seg" id="rng" role="group" aria-label="Time range"><button data-r="90" aria-pressed="true">3M</button><button data-r="182" aria-pressed="false">6M</button><button data-r="365" aria-pressed="false">1Y</button><button data-r="0" aria-pressed="false">All</button></div>
   <div class="card"><div class="ch"><h2>Fitness and fatigue</h2></div><div class="legend"><span><i style="background:var(--acc)"></i>Fitness</span><span><i style="background:var(--fat)"></i>Fatigue</span></div><div class="chart" id="g-load"><svg></svg><div class="tip"></div></div></div>
-  <div class="card"><div class="ch"><h2>Form</h2><span class="s" id="g-form-s">% of fitness</span></div><div class="chart" id="g-form"><svg></svg><div class="tip"></div></div></div>
+  <div class="card"><div class="ch"><h2>Form</h2><span class="s" id="g-form-s">% of fitness</span></div><div class="chart" id="g-form"><svg></svg><div class="tip"></div></div>
+    <div class="ch" style="margin:14px 0 4px"><h2 style="font-size:15px">Weight</h2><span class="s" id="g-kg-s"></span></div><div class="chart" id="g-kg"><svg></svg><div class="tip"></div></div></div>
   <div class="card"><div class="ch"><h2>Weekly hours</h2><span class="s" id="g-wk-s"></span></div><div class="chart" id="g-wk"><svg></svg><div class="tip"></div></div></div>
   <div class="card"><div class="ch"><h2>Estimated FTP</h2><span class="s">watts</span></div><div class="chart" id="g-ftp"><svg></svg><div class="tip"></div></div></div>
   <div class="card"><div class="ch"><h2>Resting heart rate</h2><span class="s">bpm, 7-day average</span></div><div class="chart" id="g-rhr"><svg></svg><div class="tip"></div></div></div>
@@ -439,17 +440,19 @@ $('#cal-next').addEventListener('click',()=>{CM=new Date(CM.getFullYear(),CM.get
 let RANGE=90;
 function line(id,dates,series,opt={}){
   const box=$(id);const svg=box.querySelector('svg'),tip=box.querySelector('.tip');
-  const W=svg.clientWidth||320,H=170,L=30,R=4,Tp=8,B=20,n=dates.length;if(!n){svg.innerHTML='';return}
+  const W=svg.clientWidth||320,H=opt.h||170,L=30,R=4,Tp=8,B=20,n=dates.length;svg.style.height=H+'px';if(!n){svg.innerHTML='';return}
   const vals=series.flatMap(s=>s.avg||s.v).filter(v=>v!=null);if(!vals.length){svg.innerHTML='';return}
   let lo=Math.min(...vals),hi=Math.max(...vals);if(opt.ref!=null){lo=Math.min(lo,opt.ref);hi=Math.max(hi,opt.ref)}
   const pad=(hi-lo)*.1||1;lo=Math.max(0,Math.floor(lo-pad));hi=Math.ceil(hi+pad);if(opt.lo!=null){lo=opt.lo;hi=opt.hi}
-  const x=i=>L+(W-L-R)*(n<2?0:i/(n-1)),y=v=>Tp+(H-Tp-B)*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));let g='';
-  for(const b of opt.bands||[]){const y1=y(Math.min(hi,b.hi)),y2=y(Math.max(lo,b.lo));g+=`<rect x="${L}" y="${y1}" width="${W-L-R}" height="${Math.max(0,y2-y1)}" fill="${b.c}" opacity=".16"/><text x="${W-R-4}" y="${(y1+y2)/2+4}" text-anchor="end" font-size="11" font-weight="600" fill="${b.c}">${esc(b.l)}</text>`}
+  const x=i=>L+(W-L-R)*(n<2?0:i/(n-1)),y=v=>Tp+(H-Tp-B)*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));let g='',lab='';
+  for(const b of opt.bands||[]){const y1=y(Math.min(hi,b.hi)),y2=y(Math.max(lo,b.lo));g+=`<rect x="${L}" y="${y1}" width="${W-L-R}" height="${Math.max(0,y2-y1)}" fill="${b.c}" opacity=".16"/>`;lab+=`<text x="${W-R-4}" y="${(y1+y2)/2+4}" text-anchor="end" font-size="11" font-weight="600" fill="${b.c}" paint-order="stroke" stroke="var(--card)" stroke-width="3">${esc(b.l)}</text>`}
   for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-5}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${Math.round(v)}</text>`}
   [0,Math.floor((n-1)/2),n-1].forEach((i,j)=>g+=`<text x="${x(i)}" y="${H-3}" text-anchor="${['start','middle','end'][j]}" font-size="11" fill="var(--mute)">${esc(fmt(pd(dates[i]),RANGE&&RANGE<=365?{month:'short',day:'numeric'}:{month:'short',year:'numeric'}))}</text>`);
+  g+=lab;
   if(opt.ref!=null)g+=`<line x1="${L}" x2="${W-R}" y1="${y(opt.ref)}" y2="${y(opt.ref)}" stroke="var(--mute)" stroke-dasharray="3 4"/>`;
   for(const s of series){const pts=s.avg||s.v;let d='',p=false;
     if(s.area){let a='',st=null,en=null;pts.forEach((v,i)=>{if(v==null)return;a+=(st==null?'M':'L')+x(i).toFixed(1)+','+y(v).toFixed(1);if(st==null)st=i;en=i});if(st!=null)g+=`<path d="${a}L${x(en)},${y(lo)}L${x(st)},${y(lo)}Z" fill="${s.c}" opacity=".12"/>`}
+    if(s.zc){for(let i=1;i<n;i++){const a=pts[i-1],b=pts[i];if(a==null||b==null)continue;g+=`<path d="M${x(i-1).toFixed(1)},${y(a).toFixed(1)}L${x(i).toFixed(1)},${y(b).toFixed(1)}" stroke="${s.zc((a+b)/2)}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`}continue}
     pts.forEach((v,i)=>{if(v==null){p=false;return}d+=(p?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);p=true});
     g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`}
   g+=`<line class="xh" y1="${Tp}" y2="${H-B}" stroke="var(--mute)" opacity="0"/><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent"/>`;
@@ -482,7 +485,11 @@ function drawCharts(){
     const sl=k=>w[k].slice(i0),d=w.d.slice(i0);
     line('#g-load',d,[{name:'Fitness',v:sl('ctl'),c:'var(--acc)',area:true},{name:'Fatigue',v:sl('atl'),c:'var(--fat)'}]);
     const fp=sl('ctl').map((c,i)=>{const a=sl('atl')[i];return c&&a!=null?Math.round((c-a)/c*100):null});
-    line('#g-form',d,[{name:'Form',v:fp,c:'var(--ink)',u:'%'}],{lo:-50,hi:40,bands:FZ});
+    line('#g-form',d,[{name:'Form',v:fp,c:'var(--ink)',u:'%',zc:v=>(FZ.find(z=>v>=z.lo&&v<z.hi)||FZ[4]).c}],{lo:-50,hi:40,bands:FZ});
+    if(w.kg){let lastk=null;for(let j=0;j<i0;j++)if(w.kg[j])lastk=w.kg[j];const kg=sl('kg').map(v=>v?(lastk=v):lastk);
+      const kv=kg.filter(v=>v!=null);line('#g-kg',d,[{name:'Weight',v:kg,c:'var(--z4)',u:' kg'}],{h:100,lo:kv.length?Math.floor(Math.min(...kv))-3:80,hi:kv.length?Math.ceil(Math.max(...kv))+3:100});const lk=kg.filter(v=>v!=null).pop();
+      let ld=null;for(let j=w.kg.length-1;j>=0;j--)if(w.kg[j]){ld=w.d[j];break}
+      $('#g-kg-s').textContent=lk?`${lk} kg · last logged ${ld?fmt(pd(ld),{month:'short',day:'numeric',year:'numeric'}):''}`:'not logged yet'}
     {const lf=fp.filter(v=>v!=null).pop();if(lf!=null)$('#g-form-s').textContent=`now ${lf>0?'+':''}${lf}% · ${fzone(lf)}`}
     line('#g-ftp',d,[{name:'eFTP',v:sl('eftp'),c:'var(--z3)',u:' W'}]);
     line('#g-rhr',d,[{name:'RHR',v:sl('rhr'),avg:roll(sl('rhr'),7),c:'var(--fat)',u:' bpm'}]);
