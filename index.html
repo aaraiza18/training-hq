@@ -169,7 +169,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:light-dark(rgba(249,249,24
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:600}
 nav a svg{width:24px;height:24px}
 nav a[aria-current=page]{color:var(--acc)}
-section[hidden],.card[hidden],.lock[hidden],.more[hidden]{display:none}
+section[hidden],.card[hidden],.lock[hidden],.more[hidden],.foot[hidden]{display:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .empty{color:var(--mute);font-size:15px;padding:8px 0;margin:0}
 @media(min-width:700px){.cal button{min-height:104px}.cal .nm{font-size:12px}}
@@ -199,20 +199,21 @@ section[hidden],.card[hidden],.lock[hidden],.more[hidden]{display:none}
 
 <section id="v-progress" hidden>
   <div class="title"><div><small id="p-sub">Trends</small><h1>Progress</h1></div></div>
+  <div class="seg" id="psub" role="group" aria-label="Progress section" style="grid-template-columns:repeat(3,1fr)"><button data-g="fit" aria-pressed="true">Fitness</button><button data-g="body" aria-pressed="false">Body</button><button data-g="rides" aria-pressed="false">Rides</button></div>
   <div class="seg" id="rng" role="group" aria-label="Time range"><button data-r="90" aria-pressed="true">3M</button><button data-r="182" aria-pressed="false">6M</button><button data-r="365" aria-pressed="false">1Y</button><button data-r="0" aria-pressed="false">All</button></div>
-  <div class="card"><div class="ch"><h2>Fitness and fatigue</h2></div><div class="legend"><span><i style="background:var(--acc)"></i>Fitness</span><span><i style="background:var(--fat)"></i>Fatigue</span></div><div class="chart" id="g-load"><svg></svg><div class="tip"></div></div></div>
-  <div class="card"><div class="ch"><h2>Form</h2><span class="s" id="g-form-s">% of fitness</span></div><div class="chart" id="g-form"><svg></svg><div class="tip"></div></div>
+  <div class="card" data-g="fit"><div class="ch"><h2>Fitness and fatigue</h2></div><div class="legend"><span><i style="background:var(--acc)"></i>Fitness</span><span><i style="background:var(--fat)"></i>Fatigue</span></div><div class="chart" id="g-load"><svg></svg><div class="tip"></div></div></div>
+  <div class="card" data-g="fit"><div class="ch"><h2>Form</h2><span class="s" id="g-form-s">% of fitness</span></div><div class="chart" id="g-form"><svg></svg><div class="tip"></div></div>
     <div class="ch" style="margin:14px 0 4px"><h2 style="font-size:15px">Weight</h2><span class="s" id="g-kg-s"></span></div><div class="chart" id="g-kg"><svg></svg><div class="tip"></div></div></div>
-  <div class="card"><div class="ch"><h2>Weekly hours</h2><span class="s" id="g-wk-s"></span></div><div class="chart" id="g-wk"><svg></svg><div class="tip"></div></div></div>
-  <div class="card"><div class="ch"><h2>Estimated FTP</h2><span class="s">watts</span></div><div class="chart" id="g-ftp"><svg></svg><div class="tip"></div></div></div>
-  <div class="card" id="dur"><div class="ch"><h2>Long-ride durability</h2><span class="s">rides over 2 h</span></div><div id="dur-l"></div><p class="foot">Drift = how much your heart rate rose (or power per heartbeat fell) from the first half to the second. Under 5% means you held up well. Steady rides tell more than group rides or races.</p></div>
-  <div class="card"><div class="ch"><h2>Resting heart rate</h2><span class="s" id="g-rhr-s"></span></div><div class="legend"><span><i style="background:var(--fat)"></i>7-day average</span><span><i style="background:none;border-top:2px dashed var(--mute);height:0"></i>Average for this range</span></div><div class="chart" id="g-rhr"><svg></svg><div class="tip"></div></div></div>
-  <div class="card"><div class="ch"><h2>Sleep</h2><span class="s" id="g-sl-s"></span></div><div class="legend"><span><i style="background:var(--acc)"></i>7-day average</span><span><i style="background:none;border-top:2px dashed var(--mute);height:0"></i>Average for this range</span></div><div class="chart" id="g-sl"><svg></svg><div class="tip"></div></div></div>
-  <div class="card" id="log"><div class="ch"><h2>Activity log</h2><span class="s" id="lg-n"></span></div>
+  <div class="card" data-g="fit"><div class="ch"><h2>Weekly hours</h2><span class="s" id="g-wk-s"></span></div><div class="chart" id="g-wk"><svg></svg><div class="tip"></div></div></div>
+  <div class="card" data-g="fit"><div class="ch"><h2>Estimated FTP</h2><span class="s">watts</span></div><div class="chart" id="g-ftp"><svg></svg><div class="tip"></div></div></div>
+  <div class="card" id="dur" data-g="rides"><div class="ch"><h2>Long-ride durability</h2><span class="s">rides over 2 h</span></div><div id="dur-l"></div><p class="foot">Drift = how much your heart rate rose (or power per heartbeat fell) from the first half to the second. Under 5% means you held up well. Steady rides tell more than group rides or races.</p></div>
+  <div class="card" data-g="body"><div class="ch"><h2>Resting heart rate</h2><span class="s" id="g-rhr-s"></span></div><div class="legend"><span><i style="background:var(--fat)"></i>7-day average</span><span><i style="background:none;border-top:2px dashed var(--mute);height:0"></i>Average for this range</span></div><div class="chart" id="g-rhr"><svg></svg><div class="tip"></div></div></div>
+  <div class="card" data-g="body"><div class="ch"><h2>Sleep</h2><span class="s" id="g-sl-s"></span></div><div class="legend"><span><i style="background:var(--acc)"></i>7-day average</span><span><i style="background:none;border-top:2px dashed var(--mute);height:0"></i>Average for this range</span></div><div class="chart" id="g-sl"><svg></svg><div class="tip"></div></div></div>
+  <div class="card" id="log" data-g="rides"><div class="ch"><h2>Activity log</h2><span class="s" id="lg-n"></span></div>
     <div class="chips" id="lg-type" role="group" aria-label="Type"><button data-t="" aria-pressed="true">All</button><button data-t="VirtualRide" aria-pressed="false">Zwift</button><button data-t="Ride" aria-pressed="false">Outdoor</button><button data-t="Run" aria-pressed="false">Run</button></div>
     <div class="filt"><input id="lg-q" type="search" placeholder="Search names, e.g. levee, race" aria-label="Search activities"><select id="lg-km" aria-label="Minimum distance"><option value="0">Any distance</option><option value="50">50+ km</option><option value="70">70+ km</option><option value="100">100+ km</option><option value="150">150+ km</option></select></div>
     <div id="lg-hint"></div><div id="p-acts"></div><button class="more" id="lg-more" hidden>Show 5 more</button></div>
-  <p class="foot" style="text-align:center"><a href="https://www.strava.com/athletes/33751945" style="color:var(--acc)">Alan on Strava</a></p>
+  <p class="foot" data-g="rides" style="text-align:center"><a href="https://www.strava.com/athletes/33751945" style="color:var(--acc)">Alan on Strava</a></p>
 </section>
 
 <section id="v-plan" hidden>
@@ -525,6 +526,10 @@ function renderDur(){const c=RANGE?iso(addD(today,-RANGE)):'0';
   const r=acts().filter(a=>a.dur!=null&&a.start.slice(0,10)>=c);
   $('#dur-l').innerHTML=r.length?r.map(a=>{const v=a.dur,col=v<5?'var(--z3)':v<8?'var(--z4)':'var(--z6)';
     return `<div class="act" style="cursor:default"><div style="flex:1"><div class="t">${esc(a.name)}</div><div class="m n">${esc(fmt(pd(a.start),{weekday:'short',month:'short',day:'numeric'}))} · ${esc((a.m/1000).toFixed(0))} km · ${esc(hm(a.s))} · ${a.durk==='pw'?'power vs HR':'HR only'}</div></div><b class="n" style="color:${col};font-size:18px">${v>0?'+':''}${esc(v)}%</b></div>`}).join(''):'<p class="empty">No rides over 2 h with heart rate data in this range yet. This fills in as older rides are backfilled.</p>'}
+let PG='fit';
+function showPG(){$$('#v-progress [data-g]').forEach(c=>{if(c.tagName!=='BUTTON')c.hidden=c.dataset.g!==PG});$$('#psub button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===PG))}
+$$('#psub button').forEach(b=>b.addEventListener('click',()=>{PG=b.dataset.g;showPG();drawCharts()}));
+showPG();
 function renderProgress(){renderLog();drawCharts();renderDur()}
 
 /* Plan */
@@ -539,7 +544,7 @@ function renderPlan(){
 }
 
 function renderAll(){renderToday();renderCal();renderProgress();renderPlan();
-  if(D.today?.asOf)$('#asof').textContent='Updated '+fmt(pd(D.today.asOf),{month:'short',day:'numeric'})}
+  if(D.today?.asOf)$('#asof').textContent='Updated '+fmt(pd(D.today.asOf),{month:'short',day:'numeric'})+', '+String(D.today.asOf).slice(11,16).replace(/^(\d+):(\d+)$/,(m,h,mi)=>`${(+h%12)||12}:${mi} ${+h<12?'AM':'PM'}`)}
 
 /* data: on the website, an encrypted file unlocked with the passcode */
 const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
@@ -549,9 +554,21 @@ async function unlock(pass,enc){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(enc.iv)},key,b64(enc.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
+let V0=null,CT0=null,PASS=null;
+const getVer=async()=>{try{return (await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v}catch(e){return null}};
+async function refresh(){
+  const v=await getVer();if(V0&&v&&v!==V0){location.replace(location.pathname+'?v='+v+location.hash);return}
+  if(!PASS)return;try{const enc=await (await fetch('data.enc.json?t='+Date.now(),{cache:'no-store'})).json();
+    if(enc.ct!==CT0){CT0=enc.ct;Object.assign(D,await unlock(PASS,enc));renderAll()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
+addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+setInterval(()=>{if(document.visibilityState==='visible')refresh()},15*60*1000);
 async function siteMode(){
-  let enc;try{enc=await (await fetch('data.enc.json',{cache:'no-cache'})).json()}catch(e){$('#asof').textContent='Could not load data';return}
-  const go=async p=>{try{Object.assign(D,await unlock(p,enc));try{localStorage.setItem('hq-pass',p)}catch(e){}$('#lock').hidden=true;renderAll();route();return true}catch(e){return false}};
+  getVer().then(v=>V0=v);
+  $('#asof').style.cursor='pointer';$('#asof').title='Tap to check for updates';$('#asof').addEventListener('click',()=>{$('#asof').textContent='Checking…';refresh().then(()=>{if(D.today?.asOf)$('#asof').textContent='Updated '+fmt(pd(D.today.asOf),{month:'short',day:'numeric'})})});
+  let enc;try{enc=await (await fetch('data.enc.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){$('#asof').textContent='Could not load data';return}
+  CT0=enc.ct;
+  const go=async p=>{try{Object.assign(D,await unlock(p,enc));PASS=p;try{localStorage.setItem('hq-pass',p)}catch(e){}$('#lock').hidden=true;renderAll();route();return true}catch(e){return false}};
   let saved=null;try{saved=localStorage.getItem('hq-pass')}catch(e){}
   if(saved&&await go(saved))return;
   $('#lock').hidden=false;$('#lock-p').focus();
