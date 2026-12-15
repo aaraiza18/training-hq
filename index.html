@@ -73,7 +73,31 @@ a.act{color:inherit;text-decoration:none}
 .why{font-size:15px;color:var(--ink);margin:6px 0 0}
 details summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center;list-style:none}
 details summary::-webkit-details-marker{display:none}
-.steps{font-size:14px;line-height:1.6;margin:0;padding:10px 12px;background:var(--fill);border-radius:10px;white-space:pre-wrap;font-family:inherit}
+.steps{margin:2px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps .sh{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--z6);padding:10px 12px 4px}
+.steps .sh small{color:var(--mute);font-weight:600;letter-spacing:0;text-transform:none;margin-left:6px}
+.steps .sr{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;align-items:center;padding:7px 12px;border-top:1px solid var(--line)}
+.steps .sh+.sr{border-top:0}
+.steps .du{font-weight:800;font-size:15px}
+.steps .tg{display:flex;align-items:center;gap:8px;font-size:15px}
+.steps .tg i{flex:none;width:6px;align-self:stretch;min-height:22px;border-radius:3px}
+.steps .tg b{font-weight:800}
+.steps .tg span{color:var(--mute);font-size:13px}
+.steps .tx{padding:6px 12px;font-size:14px;border-top:1px solid var(--line)}
+.dr svg{filter:grayscale(1);opacity:.5}
+.cal .dr .nm,.cal .dr .nt{color:var(--mute);font-style:italic}
+.pill.draft{color:var(--mute);background:none;border:1px dashed var(--mute)}
+.wkpur{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.03em;margin:0 0 4px}
+button.act{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);width:100%;cursor:pointer}
+.ad{padding:4px 0 12px}
+.ad .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin:4px 0 10px}
+.ad .kv div{font-size:12px;color:var(--mute)}
+.ad .kv b{display:block;font-size:17px;color:var(--ink)}
+.map{position:relative;height:190px;border-radius:12px;overflow:hidden;background:var(--fill);margin-bottom:8px}
+.map img{position:absolute;width:256px;height:256px;max-width:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .attr{position:absolute;right:4px;bottom:2px;font-size:10px;color:#555;background:rgba(255,255,255,.7);padding:0 4px;border-radius:4px}
+.ad a{color:var(--acc);font-weight:600;text-decoration:none;font-size:15px}
 .tom{display:flex;gap:12px;align-items:center}
 .tom svg{flex:0 0 96px;height:40px}
 .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin:0 -2px}
@@ -105,7 +129,7 @@ details summary::-webkit-details-marker{display:none}
 .cal .nt{font-size:11px;color:var(--z3);line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .dayd{margin-top:14px}
 .act{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.act:first-child{border-top:0}
+.act:first-child,button.act:first-child{border-top:0}
 .act .ic{width:36px;height:36px;border-radius:18px;background:var(--fill);display:flex;align-items:center;justify-content:center;flex:none}
 .act .ic svg{width:20px;height:20px}
 .act .t{font-weight:600;font-size:15px}
@@ -146,9 +170,9 @@ section[hidden],.card[hidden],.lock[hidden],.more[hidden]{display:none}
   <div class="title"><div><small id="t-date">Today</small><h1>Today</h1></div><div class="upd" id="asof">Loading…</div></div>
   <div class="card"><div class="ch"><h2>This week</h2><span class="s" id="w-range"></span></div>
     <div class="stats" id="w-stats"></div><div class="wkbars" id="w-bars"></div><div class="wkd" id="w-day"></div><div class="foot" id="w-foot"></div></div>
+  <div class="card"><div class="ch"><h2>Body</h2><span class="s">COROS and intervals.icu</span></div><div class="body" id="b-grid"></div><div id="b-flags"></div></div>
   <div class="card wo" id="c-today"></div>
   <div class="card" id="c-note" hidden></div>
-  <div class="card"><div class="ch"><h2>Body</h2><span class="s">COROS and intervals.icu</span></div><div class="body" id="b-grid"></div><div id="b-flags"></div></div>
   <div class="card" id="c-tom"></div>
   <div class="card" id="c-goal"></div>
 </section>
@@ -157,12 +181,13 @@ section[hidden],.card[hidden],.lock[hidden],.more[hidden]{display:none}
   <div class="title"><div><small>Planned and done</small><h1>Calendar</h1></div></div>
   <div class="calh"><button id="cal-prev" aria-label="Previous month">‹</button><h2 id="cal-m"></h2><button id="cal-next" aria-label="Next month">›</button></div>
   <div class="cal" id="cal"></div>
+  <p class="foot">Color = on your intervals.icu calendar. Gray = pencilled-in draft that may change.</p>
   <div class="dayd" id="cal-day"></div>
 </section>
 
 <section id="v-progress" hidden>
   <div class="title"><div><small id="p-sub">Trends</small><h1>Progress</h1></div></div>
-  <div class="seg" id="rng" role="group" aria-label="Time range"><button data-r="90" aria-pressed="false">3M</button><button data-r="182" aria-pressed="true">6M</button><button data-r="365" aria-pressed="false">1Y</button><button data-r="0" aria-pressed="false">All</button></div>
+  <div class="seg" id="rng" role="group" aria-label="Time range"><button data-r="90" aria-pressed="true">3M</button><button data-r="182" aria-pressed="false">6M</button><button data-r="365" aria-pressed="false">1Y</button><button data-r="0" aria-pressed="false">All</button></div>
   <div class="card"><div class="ch"><h2>Fitness and fatigue</h2></div><div class="legend"><span><i style="background:var(--acc)"></i>Fitness</span><span><i style="background:var(--fat)"></i>Fatigue</span></div><div class="chart" id="g-load"><svg></svg><div class="tip"></div></div></div>
   <div class="card"><div class="ch"><h2>Weekly hours</h2><span class="s" id="g-wk-s"></span></div><div class="chart" id="g-wk"><svg></svg><div class="tip"></div></div></div>
   <div class="card"><div class="ch"><h2>Estimated FTP</h2><span class="s">watts</span></div><div class="chart" id="g-ftp"><svg></svg><div class="tip"></div></div></div>
@@ -204,6 +229,17 @@ const hm=s=>{s=Math.round(s/60);const h=Math.floor(s/60),m=s%60;return h?`${h}h 
 const D={};
 const KIND={zwift:'Zwift',outdoor:'Outdoor',run:'Run',goal:'Goal',note:'Note'};
 const ftp=()=>D.today?.ftp||274;
+const dur=t=>{const m=t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);if(!m)return t;const h=+m[1]||0,mi=+m[2]||0,se=+m[3]||0;return h?`${h} h${mi?' '+mi:''}`:mi?`${mi} min${se?' '+se+' s':''}`:`${se} s`};
+const W_=p=>Math.round(p*ftp()/100);
+function stepsHTML(text){let h='';
+  for(const raw of String(text).split('\n')){const l=raw.trim();if(!l)continue;
+    const r=l.match(/^(\d+)\s*x$/i);if(r){h+=`<div class="sh">Repeat ${esc(r[1])}×</div>`;continue}
+    const m=l.match(/^-\s*((?:\d+h)?(?:\d+m)?(?:\d+s)?)\s+(ramp\s+)?(\d+)(?:-(\d+))?%(.*)$/i);
+    if(m&&m[1]){const a=+m[3],b=m[4]?+m[4]:a,mid=(a+b)/2;
+      h+=`<div class="sr"><span class="du n">${esc(dur(m[1]))}</span><span class="tg"><i style="background:${zc(mid)}"></i><span class="n"><b>${m[2]?'Ramp ':''}${esc(W_(a))}${b!==a?'–'+esc(W_(b)):''} W</b> <span>${esc(a)}${b!==a?'–'+esc(b):''}% FTP${esc(m[5]||'')}</span></span></span></div>`;continue}
+    if(!l.startsWith('-')){h+=`<div class="sh">${esc(l)}</div>`;continue}
+    h+=`<div class="tx">${esc(wattify(l.replace(/^-\s*/,'')))}</div>`}
+  return `<div class="steps">${h}</div>`}
 const wattify=t=>String(t).replace(/(\d+)(?:-(\d+))?%/g,(m,a,b)=>`${m} (${Math.round(a*ftp()/100)}${b?'–'+Math.round(b*ftp()/100):''} W)`);
 
 /* workout profile from intervals.icu step text */
@@ -244,22 +280,42 @@ const sessOn=d=>sess().filter(s=>s.date===d);
 function weekOf(d){let c=null;for(const x of D.plan?.weeks||[])if(pd(x.start)<=pd(d))c=x;return c&&addD(pd(c.start),7)>pd(d)?c:null}
 function actIcon(sport){return sport==='Run'?'<svg viewBox="0 0 24 24" fill="none" stroke="var(--z5)" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 3v5M6 12l3-4 4 1 3 4"/></svg>':
   `<svg viewBox="0 0 24 24" fill="none" stroke="${sport==='VirtualRide'?'var(--z2)':'var(--z3)'}" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l4 8"/></svg>`}
-function actRow(a){const d=pd(a.start),link=!a.nolink&&/^\d+$/.test(String(a.id));return `<${link?`a href="https://www.strava.com/activities/${esc(a.id)}" target="_blank" rel="noopener"`:'div'} class="act"><div class="ic">${actIcon(a.sport)}</div><div style="flex:1"><div class="t">${esc(a.name)}</div><div class="m n">${esc(fmt(d,{weekday:'short',month:'short',day:'numeric'}))} · ${esc((a.m/1000).toFixed(1))} km · ${esc(hm(a.s))}${a.w?` · ${esc(a.w)} W`:''}${a.hr?` · ${esc(a.hr)} bpm`:''}</div>${a.note?`<div class="m">${esc(a.note)}</div>`:''}</div>${link?'<span class="go" aria-hidden="true">›</span></a>':'</div>'}`}
+const spd=a=>a.s&&a.m?(a.sport==='Run'?(()=>{const p=a.s/(a.m/1000);return `${Math.floor(p/60)}:${String(Math.round(p%60)).padStart(2,'0')} /km`})():`${(a.m/a.s*3.6).toFixed(1)} km/h`):'–';
+function actRow(a){const d=pd(a.start);
+  return `<button class="act" data-id="${esc(a.id)}" aria-expanded="false"><div class="ic">${actIcon(a.sport)}</div><div style="flex:1"><div class="t">${esc(a.name)}</div><div class="m n">${esc(fmt(d,{weekday:'short',month:'short',day:'numeric',year:d.getFullYear()!==today.getFullYear()?'numeric':undefined}))} · ${esc((a.m/1000).toFixed(1))} km · ${esc(hm(a.s))} · ${esc(spd(a))}${a.w?` · ${esc(a.w)} W`:''}${a.hr?` · ${esc(a.hr)} bpm`:''}</div>${a.note?`<div class="m">${esc(a.note)}</div>`:''}</div><span class="go" aria-hidden="true">⌄</span></button><div class="ad" hidden></div>`}
+const ABY=()=>{const m={};for(const a of acts())m[a.id]=a;return m};
+function decodePoly(s){const pts=[];let i=0,lat=0,lng=0;while(i<s.length){for(let k=0;k<2;k++){let sh=0,r=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);const d=r&1?~(r>>1):r>>1;if(k)lng+=d;else lat+=d}pts.push([lat/1e5,lng/1e5])}return pts}
+function mapHTML(poly,W){const H=190,pts=decodePoly(poly);if(pts.length<2)return '';
+  const px=(la,ln,z)=>{const n=256*2**z,s=Math.sin(la*Math.PI/180);return[(ln+180)/360*n,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
+  let z=16;for(;z>3;z--){const p=pts.map(q=>px(q[0],q[1],z)),xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);if(Math.max(...xs)-Math.min(...xs)<W-30&&Math.max(...ys)-Math.min(...ys)<H-30)break}
+  const p=pts.map(q=>px(q[0],q[1],z)),xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),ox=(Math.max(...xs)+Math.min(...xs))/2-W/2,oy=(Math.max(...ys)+Math.min(...ys))/2-H/2;
+  let im='';for(let tx=Math.floor(ox/256);tx<=Math.floor((ox+W)/256);tx++)for(let ty=Math.floor(oy/256);ty<=Math.floor((oy+H)/256);ty++)im+=`<img alt="" loading="lazy" src="https://tile.openstreetmap.org/${z}/${tx}/${ty}.png" style="left:${(tx*256-ox).toFixed(0)}px;top:${(ty*256-oy).toFixed(0)}px" onerror="this.remove()">`;
+  const d=p.map((q,i)=>(i?'L':'M')+(q[0]-ox).toFixed(1)+','+(q[1]-oy).toFixed(1)).join('');
+  return `<div class="map">${im}<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fc4c02" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="attr">© OpenStreetMap</span></div>`}
+function actDetail(a,W){const link=!a.nolink&&/^\d+$/.test(String(a.id)),poly=D.maps?.m?.[a.id];
+  const kv=(l,v)=>`<div>${esc(l)}<b class="n">${esc(v)}</b></div>`;
+  return `<div class="kv">${kv('Distance',(a.m/1000).toFixed(1)+' km')}${kv('Moving time',hm(a.s))}${kv(a.sport==='Run'?'Pace':'Avg speed',spd(a))}${kv('Avg power',a.w&&a.sport!=='Run'?a.w+' W':'–')}${kv('Avg heart rate',a.hr?a.hr+' bpm':'–')}${kv('Elevation',a.elev!=null?a.elev+' m':'–')}${a.hrmax?kv('Max heart rate',a.hrmax+' bpm'):''}${a.temp!=null?kv('Temperature',a.temp+' °C'):''}</div>${poly?mapHTML(poly,W):''}${link?`<a href="https://www.strava.com/activities/${esc(a.id)}" target="_blank" rel="noopener">Open in Strava ›</a>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest('button.act');if(!b)return;const p=b.nextElementSibling;if(!p||!p.classList.contains('ad'))return;
+  const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',open);b.querySelector('.go').textContent=open?'⌃':'⌄';
+  if(open&&!p.innerHTML){const a=ABY()[b.dataset.id];if(a)p.innerHTML=actDetail(a,Math.max(240,Math.round(b.getBoundingClientRect().width)))}});
 
 /* Today */
-function delta(cur,prev,unit,dec=0){if(prev==null)return '';const d=cur-prev;if(Math.abs(d)<(dec?0.05:0.5))return '<span class="flat">same as last week</span>';
-  return `<span class="${d>0?'up':'down'}">${d>0?'▲':'▼'} ${esc(Math.abs(d).toFixed(dec))}${unit} vs last wk</span>`}
+let VS='last wk';
+function delta(cur,prev,unit,dec=0){if(prev==null)return '';const d=cur-prev;if(Math.abs(d)<(dec?0.05:0.5))return `<span class="flat">same as ${esc(VS)}</span>`;
+  return `<span class="${d>0?'up':'down'}">${d>0?'▲':'▼'} ${esc(Math.abs(d).toFixed(dec))}${unit} vs ${esc(VS)}</span>`}
 let WSEL=null;
 function dayDetail(k,compact){const ss=sessOn(k),aa=actsOn(k);
   return `<div class="ch" style="margin-bottom:6px"><h2 style="font-size:16px">${esc(fmt(pd(k),{weekday:'long',month:'short',day:'numeric'}))}</h2></div>`+
-  ss.map(s=>{const st=(s.detail||'').split('\n\n').slice(1).join('\n\n');return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(s.name)}</b><span class="pill ${esc(s.kind)}">${esc(KIND[s.kind]||'')}${s.min?' · '+esc(hm(s.min*60)):''}</span></div>${profile(s.detail,300,compact?50:80)}${s.why?`<p class="why">${esc(s.why)}</p>`:''}${st?`<details><summary>Workout steps</summary><pre class="steps">${esc(wattify(st))}</pre></details>`:''}</div>`}).join('')+
+  ss.map(s=>{const st=(s.detail||'').split('\n\n').slice(1).join('\n\n');return `<div class="${s.draft?'dr':''}" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(s.name)}</b><span class="pill ${esc(s.draft?'draft':s.kind)}">${s.draft?'Draft · ':''}${esc(KIND[s.kind]||'')}${s.min?' · '+esc(hm(s.min*60)):''}</span></div>${profile(s.detail,300,compact?50:80)}${s.draft?'<p class="meta" style="margin:4px 0 0">Pencilled in. It may change once we talk about the week.</p>':''}${s.why?`<p class="why">${esc(wattify(s.why))}</p>`:''}${st?`<details><summary>Workout steps</summary>${stepsHTML(st)}</details>`:''}</div>`}).join('')+
   aa.map(actRow).join('')+(!ss.length&&!aa.length?'<p class="empty">Nothing planned. Rest, or ride easy if you feel like it.</p>':'')}
 function renderWeek(){
   const m0=monday(today),days=[...Array(7)].map((_,i)=>addD(m0,i));
   const inWk=(a,s)=>{const d=pd(a.start);return d>=s&&d<addD(s,7)};
   const sum=s=>{const x=acts().filter(a=>inWk(a,s));return{n:x.length,s:x.reduce((p,c)=>p+c.s,0),m:x.reduce((p,c)=>p+c.m,0)}};
   const W=D.weeks?.weeks||[],fromW=k=>W.find(w=>w.wk===iso(k));
-  const cur=sum(m0),ls=sum(addD(m0,-7)),lw=ls.n?{n:ls.n,h:ls.s/3600,km:ls.m/1000}:fromW(addD(m0,-7));
+  const upto=(s,k)=>{const x=acts().filter(a=>{const d=pd(a.start);return d>=s&&d<addD(s,k)});return{n:x.length,h:x.reduce((p,c)=>p+c.s,0)/3600,km:x.reduce((p,c)=>p+c.m,0)/1000}};
+  const nd=Math.round((today-m0)/864e5)+1;VS=nd>=7?'last wk':'last '+fmt(today,{weekday:'short'});
+  const cur=sum(m0),lw=upto(addD(m0,-7),nd);
   const oldest=acts().length?pd(acts()[acts().length-1].start):today;
   const prev4=[1,2,3,4].map(i=>{const s=addD(m0,-7*i);if(oldest<=s){const x=sum(s);return{h:x.s/3600,km:x.m/1000}}return fromW(s)}).filter(Boolean);
   const avgH=prev4.length?prev4.reduce((p,c)=>p+c.h,0)/prev4.length:null,avgKm=prev4.length?prev4.reduce((p,c)=>p+c.km,0)/prev4.length:null;
@@ -274,23 +330,23 @@ function renderWeek(){
     return `<button class="c${k===WSEL?' sel':''}" data-d="${k}" aria-label="${esc(fmt(d,{weekday:'long'}))}: ${done?esc(hm(done))+' done':pl?esc(hm(pl))+' planned':'rest'}"><div class="b">${v?`<i class="${fut?'plan':''}" style="height:${Math.max(6,v/mx*100)}%"></i>`:''}</div><span class="lbl${k===T?' now':''}">${esc(fmt(d,{weekday:'narrow'}))}</span></button>`}).join('');
   $$('#w-bars .c').forEach(b=>b.addEventListener('click',()=>{WSEL=WSEL===b.dataset.d?null:b.dataset.d;renderWeek()}));
   $('#w-day').innerHTML=WSEL?dayDetail(WSEL,true):'';
-  $('#w-foot').innerHTML=avgH!=null?`4-week average: <b class="n">${esc(avgH.toFixed(1))} h</b> and <b class="n">${esc(Math.round(avgKm))} km</b> a week. Dashed bars are planned.`:'Dashed bars are planned.';
+  $('#w-foot').innerHTML=avgH!=null?`4-week average: <b class="n">${esc(avgH.toFixed(1))} h</b> and <b class="n">${esc(Math.round(avgKm))} km</b> a week. Arrows compare with the same point last week. Dashed bars are planned.`:'Arrows compare with the same point last week. Dashed bars are planned.';
 }
 function woCard(s,label){
   const k=s.kind||'note',st=(s.detail||'').split('\n\n').slice(1).join('\n\n');
-  return `<div class="ch" style="margin-bottom:6px"><h2>${esc(label)}</h2><span class="pill ${esc(k)}">${esc(KIND[k]||k)}</span></div>
+  return `<div class="ch" style="margin-bottom:6px"><h2>${esc(label)}</h2><span class="pill ${esc(s.draft?'draft':k)}">${s.draft?'Draft · ':''}${esc(KIND[k]||k)}</span></div>
    <div class="top"><div><h3>${esc(s.name)}</h3><div class="meta n">${s.min?esc(hm(s.min*60)):''}${s.load?` · load ${esc(s.load)}`:''}</div></div></div>
-   ${profile(s.detail)}${s.why?`<p class="why">${esc(s.why)}</p>`:''}${st?`<details><summary>Workout steps</summary><pre class="steps">${esc(wattify(st))}</pre></details>`:''}`;
+   ${profile(s.detail)}${s.why?`<p class="why">${esc(wattify(s.why))}</p>`:''}${st?`<details open><summary>Workout steps</summary>${stepsHTML(st)}</details>`:''}`;
 }
 function renderToday(){
   $('#t-date').textContent=fmt(today,{weekday:'long',month:'long',day:'numeric'});
   renderWeek();
   const td=sessOn(T),done=actsOn(T);
-  $('#c-today').innerHTML=td.length?td.map(s=>woCard(s,"Today's workout")).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">'):
+  $('#c-today').classList.toggle('dr',td.some(s=>s.draft));$('#c-today').innerHTML=td.length?td.map(s=>woCard(s,"Today's workout")).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">'):
     `<div class="ch"><h2>Today's workout</h2></div><p class="why">${(()=>{const w=weekOf(T);return w?`Nothing scheduled. This week is <b>${esc(w.purpose)}</b>; long ride ${esc(w.long)}.`:'Rest day.'})()}</p>`;
   if(done.length)$('#c-today').innerHTML+=`<div style="margin-top:10px">${done.map(actRow).join('')}</div>`;
   const t=D.today||{};
-  const n=$('#c-note');if(t.note){n.hidden=false;n.innerHTML=`<div class="ch"><h2>From your coach</h2></div><p class="note">${esc(t.note)}</p>`}
+  const n=$('#c-note');if(t.note){const wk=weekOf(T);n.hidden=false;n.innerHTML=`<div class="ch"><h2>From your coach</h2></div>${wk?`<p class="wkpur">Week ${esc(wk.wk)} · ${esc(wk.purpose)}</p>`:''}<p class="note">${esc(t.note)}</p>`}
   const w=D.wellness,i1=w?.d?.length||0,last=k=>w?w[k].slice(Math.max(0,i1-14)):[];
   const spark=(a,c)=>{const v=a.filter(x=>x!=null);if(v.length<2)return '';const lo=Math.min(...v),hi=Math.max(...v),W=100,H=22;let d='',p=false;
     a.forEach((x,i)=>{if(x==null){p=false;return}d+=(p?'L':'M')+(i/(a.length-1)*W).toFixed(1)+','+(H-2-(x-lo)/((hi-lo)||1)*(H-4)).toFixed(1);p=true});
@@ -306,7 +362,7 @@ function renderToday(){
     bx('FTP',t.ftp,'W',t.eftp?`eFTP ${t.eftp} W · ${(t.ftp/(t.weight||92)).toFixed(2)} W/kg`:'',spark(last('eftp'),'var(--z3)'))].join('');
   $('#b-flags').innerHTML=(t.flags||[]).map(x=>`<div class="flag">${esc(x)}</div>`).join('');
   const tm=sessOn(TM);
-  $('#c-tom').innerHTML=`<div class="ch"><h2>Tomorrow</h2><span class="s">${esc(fmt(pd(TM),{weekday:'long'}))}</span></div>`+(tm.length?tm.map(s=>`<div class="tom">${profile(s.detail,96,40,'')}<div><b>${esc(s.name)}</b><div class="meta">${esc(KIND[s.kind]||'')}${s.min?' · '+esc(hm(s.min*60)):''}</div></div></div>`).join(''):'<p class="empty">Nothing scheduled.</p>');
+  $('#c-tom').innerHTML=`<div class="ch"><h2>Tomorrow</h2><span class="s">${esc(fmt(pd(TM),{weekday:'long'}))}</span></div>`+(tm.length?tm.map(s=>`<div class="tom">${profile(s.detail,96,40,'')}<div><b>${esc(s.name)}</b><div class="meta">${s.draft?'Draft · ':''}${esc(KIND[s.kind]||'')}${s.min?' · '+esc(hm(s.min*60)):''}</div></div></div>`).join(''):'<p class="empty">Nothing scheduled.</p>');
   const g=D.plan?.goal;let gh='';
   const fs=pd('2026-12-24'),fe=pd('2026-12-31');
   if(today<=fe){const km=acts().filter(a=>{const d=pd(a.start);return d>=fs&&d<=fe&&a.sport!=='Run'}).reduce((p,c)=>p+c.m,0)/1000;
@@ -325,7 +381,7 @@ function renderCal(){
   $('#cal').innerHTML=['M','T','W','T','F','S','S'].map(x=>`<div class="dow">${x}</div>`).join('')+cells.map(c=>{const k=iso(c),ss=sessOn(k),aa=actsOn(k);
     const km=aa.reduce((p,x)=>p+x.m,0)/1000,sec=aa.reduce((p,x)=>p+x.s,0);
     return `<button data-d="${k}" class="${c.getMonth()!==CM.getMonth()?'out':''}${k===SEL?' sel':''}" aria-label="${esc(fmt(c,{weekday:'long',month:'long',day:'numeric'}))}"><span class="dn${k===T?' today':''}">${c.getDate()}</span>
-      ${ss.map(s=>{const p=profile(s.detail,60,16,'');return p?`${p}<span class="nm">${esc(s.name)}</span>`:`<span class="nt">${esc(s.name.replace(/:.*/,''))}</span>`}).join('')}
+      ${ss.map(s=>{const p=profile(s.detail,60,16,'');return `<span class="${s.draft?'dr':''}" style="display:contents">${p?`${p}<span class="nm">${esc(s.name)}</span>`:`<span class="nt">${esc(s.name.replace(/:.*/,''))}</span>`}</span>`}).join('')}
       ${aa.length?`<span class="done n">✓ ${esc(km>=1?Math.round(km)+' km':hm(sec))}</span>`:''}</button>`}).join('');
   $$('#cal button').forEach(b=>b.addEventListener('click',()=>{SEL=b.dataset.d;renderCal();$('#cal-day').scrollIntoView({behavior:'smooth',block:'nearest'})}));
   const w=weekOf(SEL);
@@ -335,7 +391,7 @@ $('#cal-prev').addEventListener('click',()=>{CM=new Date(CM.getFullYear(),CM.get
 $('#cal-next').addEventListener('click',()=>{CM=new Date(CM.getFullYear(),CM.getMonth()+1,1);renderCal()});
 
 /* Progress charts */
-let RANGE=182;
+let RANGE=90;
 function line(id,dates,series,opt={}){
   const box=$(id);const svg=box.querySelector('svg'),tip=box.querySelector('.tip');
   const W=svg.clientWidth||320,H=170,L=30,R=4,Tp=8,B=20,n=dates.length;if(!n){svg.innerHTML='';return}
@@ -413,7 +469,7 @@ function renderPlan(){
   const g=p.goal,cur=weekOf(T);
   if(g){$('#pl-h').textContent=`${Math.ceil((pd(g.date)-today)/(7*864e5))} weeks to go`;$('#pl-sub').textContent=`Century · ${fmt(pd(g.date),{weekday:'short',month:'short',day:'numeric'})}`}
   $('#pl-weeks').innerHTML=p.weeks.map(w=>{const s=pd(w.start),c=cur&&cur.wk===w.wk;
-    return `<div class="wk${c?' cur':''}"><div class="hd"><b><span class="ph" style="background:${PH[w.phase]||'var(--z1)'}"></span>${esc(w.purpose)}</b><span class="meta">${esc(fmt(s,{month:'short',day:'numeric'}))}${c?' · now':''}</span></div>
+    return `<div class="wk${c?' cur':''}"><div class="hd"><b><span class="ph" style="background:${PH[w.phase]||'var(--z1)'}"></span>${esc(w.purpose)}</b><span class="meta n">${esc(fmt(s,{month:'short',day:'numeric'}))} – ${esc(fmt(addD(s,6),addD(s,6).getMonth()===s.getMonth()?{day:'numeric'}:{month:'short',day:'numeric'}))}${c?' · now':''}</span></div>
     <dl><dt>Hours</dt><dd>${esc(w.hours)}</dd><dt>Work</dt><dd>${esc(w.rot)}</dd><dt>Long ride</dt><dd>${esc(w.long)}</dd><dt>Quality</dt><dd>${esc(w.quality)}</dd><dt>Running</dt><dd>${esc(w.run)}</dd></dl></div>`}).join('');
   $('#pl-rules').innerHTML=(D.notebook?.entries||[]).map(x=>`<div class="rule"><b>${esc(x.tag)}</b>${esc(x.text)}</div>`).join('');
 }
@@ -445,7 +501,7 @@ const timer=setTimeout(()=>{if(!D.today)$('#asof').textContent='Still loading…
   if(!window.claude){clearTimeout(timer);return siteMode()}
   const db=await window.claude.use('db');
   if(!db){clearTimeout(timer);if(!D.today)$('#asof').textContent='Sign in to see data';return}
-  for(const n of ['today','plan','activities','weeks','notebook','wellness'])
+  for(const n of ['today','plan','activities','weeks','notebook','wellness','maps'])
     db.doc('hq/'+n).onSnapshot(s=>{if(s.exists){D[n]=s.data();clearTimeout(timer);renderAll()}},()=>{$('#asof').textContent='Could not load data'});
 }catch(e){clearTimeout(timer);$('#asof').textContent='Could not load data'}})();
 }
