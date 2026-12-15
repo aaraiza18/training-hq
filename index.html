@@ -205,8 +205,9 @@ section[hidden],.card[hidden],.lock[hidden],.more[hidden]{display:none}
     <div class="ch" style="margin:14px 0 4px"><h2 style="font-size:15px">Weight</h2><span class="s" id="g-kg-s"></span></div><div class="chart" id="g-kg"><svg></svg><div class="tip"></div></div></div>
   <div class="card"><div class="ch"><h2>Weekly hours</h2><span class="s" id="g-wk-s"></span></div><div class="chart" id="g-wk"><svg></svg><div class="tip"></div></div></div>
   <div class="card"><div class="ch"><h2>Estimated FTP</h2><span class="s">watts</span></div><div class="chart" id="g-ftp"><svg></svg><div class="tip"></div></div></div>
-  <div class="card"><div class="ch"><h2>Resting heart rate</h2><span class="s">bpm, 7-day average</span></div><div class="chart" id="g-rhr"><svg></svg><div class="tip"></div></div></div>
-  <div class="card"><div class="ch"><h2>Sleep</h2><span class="s">hours, 7-day average</span></div><div class="chart" id="g-sl"><svg></svg><div class="tip"></div></div></div>
+  <div class="card" id="dur"><div class="ch"><h2>Long-ride durability</h2><span class="s">rides over 2 h</span></div><div id="dur-l"></div><p class="foot">Drift = how much your heart rate rose (or power per heartbeat fell) from the first half to the second. Under 5% means you held up well. Steady rides tell more than group rides or races.</p></div>
+  <div class="card"><div class="ch"><h2>Resting heart rate</h2><span class="s" id="g-rhr-s"></span></div><div class="legend"><span><i style="background:var(--fat)"></i>7-day average</span><span><i style="background:none;border-top:2px dashed var(--mute);height:0"></i>Average for this range</span></div><div class="chart" id="g-rhr"><svg></svg><div class="tip"></div></div></div>
+  <div class="card"><div class="ch"><h2>Sleep</h2><span class="s" id="g-sl-s"></span></div><div class="legend"><span><i style="background:var(--acc)"></i>7-day average</span><span><i style="background:none;border-top:2px dashed var(--mute);height:0"></i>Average for this range</span></div><div class="chart" id="g-sl"><svg></svg><div class="tip"></div></div></div>
   <div class="card" id="log"><div class="ch"><h2>Activity log</h2><span class="s" id="lg-n"></span></div>
     <div class="chips" id="lg-type" role="group" aria-label="Type"><button data-t="" aria-pressed="true">All</button><button data-t="VirtualRide" aria-pressed="false">Zwift</button><button data-t="Ride" aria-pressed="false">Outdoor</button><button data-t="Run" aria-pressed="false">Run</button></div>
     <div class="filt"><input id="lg-q" type="search" placeholder="Search names, e.g. levee, race" aria-label="Search activities"><select id="lg-km" aria-label="Minimum distance"><option value="0">Any distance</option><option value="50">50+ km</option><option value="70">70+ km</option><option value="100">100+ km</option><option value="150">150+ km</option></select></div>
@@ -492,8 +493,12 @@ function drawCharts(){
       $('#g-kg-s').textContent=lk?`${lk} kg · last logged ${ld?fmt(pd(ld),{month:'short',day:'numeric',year:'numeric'}):''}`:'not logged yet'}
     {const lf=fp.filter(v=>v!=null).pop();if(lf!=null)$('#g-form-s').textContent=`now ${lf>0?'+':''}${lf}% · ${fzone(lf)}`}
     line('#g-ftp',d,[{name:'eFTP',v:sl('eftp'),c:'var(--z3)',u:' W'}]);
-    line('#g-rhr',d,[{name:'RHR',v:sl('rhr'),avg:roll(sl('rhr'),7),c:'var(--fat)',u:' bpm'}]);
-    line('#g-sl',d,[{name:'Sleep',v:sl('sleep'),avg:roll(sl('sleep'),7),c:'var(--acc)',u:' h'}],{ref:7});
+    const mean=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
+    const RL=RANGE===90?'3-month':RANGE===182?'6-month':RANGE===365?'1-year':'all-time';
+    const mr=mean(sl('rhr')),ms=mean(sl('sleep'));
+    line('#g-rhr',d,[{name:'7-day avg',v:sl('rhr'),avg:roll(sl('rhr'),7),c:'var(--fat)',u:' bpm'}],{ref:mr});
+    line('#g-sl',d,[{name:'7-day avg',v:sl('sleep'),avg:roll(sl('sleep'),7),c:'var(--acc)',u:' h'}],{ref:ms});
+    $('#g-rhr-s').textContent=mr?`${RL} avg ${mr.toFixed(0)} bpm`:'';$('#g-sl-s').textContent=ms?`${RL} avg ${ms.toFixed(1)} h`:'';
     const c0=w.ctl[i0],c1=w.ctl[w.ctl.length-1];if(c0!=null&&c1!=null)$('#p-sub').textContent=`Fitness ${Math.round(c0)} → ${Math.round(c1)} over this range`}
   const A=acts();if(A.length){const start=RANGE?monday(addD(today,-RANGE)):monday(pd(A[A.length-1].start)),m={};
     for(let d=start;d<=today;d=addD(d,7))m[iso(d)]={wk:iso(d),h:0,km:0};
@@ -501,7 +506,7 @@ function drawCharts(){
     const rows=Object.values(m).map(r=>({wk:r.wk,h:Math.round(r.h*10)/10,km:Math.round(r.km)}));
     bars('#g-wk',rows);const tot=rows.reduce((p,c)=>p+c.h,0);$('#g-wk-s').textContent=`avg ${(tot/rows.length).toFixed(1)} h a week`}
 }
-$$('#rng button').forEach(b=>b.addEventListener('click',()=>{RANGE=+b.dataset.r;$$('#rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCharts()}));
+$$('#rng button').forEach(b=>b.addEventListener('click',()=>{RANGE=+b.dataset.r;$$('#rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCharts();renderDur()}));
 const ro=new ResizeObserver(()=>drawCharts());ro.observe($('#g-load'));
 let LT='',LN=5;
 function renderLog(){
@@ -516,7 +521,11 @@ function renderLog(){
 $$('#lg-type button').forEach(b=>b.addEventListener('click',()=>{LT=b.dataset.t;LN=5;$$('#lg-type button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLog()}));
 $('#lg-q').addEventListener('input',()=>{LN=5;renderLog()});$('#lg-km').addEventListener('change',()=>{LN=5;renderLog()});
 $('#lg-more').addEventListener('click',()=>{LN+=5;renderLog()});
-function renderProgress(){renderLog();drawCharts()}
+function renderDur(){const c=RANGE?iso(addD(today,-RANGE)):'0';
+  const r=acts().filter(a=>a.dur!=null&&a.start.slice(0,10)>=c);
+  $('#dur-l').innerHTML=r.length?r.map(a=>{const v=a.dur,col=v<5?'var(--z3)':v<8?'var(--z4)':'var(--z6)';
+    return `<div class="act" style="cursor:default"><div style="flex:1"><div class="t">${esc(a.name)}</div><div class="m n">${esc(fmt(pd(a.start),{weekday:'short',month:'short',day:'numeric'}))} · ${esc((a.m/1000).toFixed(0))} km · ${esc(hm(a.s))} · ${a.durk==='pw'?'power vs HR':'HR only'}</div></div><b class="n" style="color:${col};font-size:18px">${v>0?'+':''}${esc(v)}%</b></div>`}).join(''):'<p class="empty">No rides over 2 h with heart rate data in this range yet. This fills in as older rides are backfilled.</p>'}
+function renderProgress(){renderLog();drawCharts();renderDur()}
 
 /* Plan */
 const PH={build:'var(--z2)',volume:'var(--z2)',overload:'var(--z5)',sharpen:'var(--z5)',test:'var(--z4)',deload:'var(--z1)',maintain:'var(--z1)',taper:'var(--z3)'};
