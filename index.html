@@ -608,16 +608,17 @@ function outfits(t){
   const fin=o=>{const have=o.ids.map(kById),add=c=>{const c2=by(c).map(i=>[i,have.reduce((p,h)=>p+match(i,h),0)]).sort((a,b)=>b[1]-a[1])[0];if(c2)o.ids.push(c2[0].id)};
     if(t<12){add('neck');add('gloves')}add('socks');return o};
   /* the coach's hand-picked looks come first when they suit the temperature */
-  const looks=KIT.looks.filter(l=>t>=l.lo&&t<=l.hi).map(l=>({ids:l.items,s:99,d:0,ld:0,name:l.name,why:l.why,isNew:!worn.has(coreKey(l.items))})),lk=new Set(looks.map(l=>coreKey(l.ids)));
+  const proven=KIT.log.filter(l=>l.verdict==='good'&&Math.abs(l.temp-t)<=2).sort((a,b)=>Math.abs(a.temp-t)-Math.abs(b.temp-t)).map(l=>({ids:l.items,s:99,d:0,ld:0,why:`You called this just right at ${l.temp} °C.`,isNew:false}));
+  const looks=KIT.looks.filter(l=>t>=l.lo&&t<=l.hi).map(l=>({ids:l.items,s:99,d:0,ld:0,name:l.name,why:l.why,isNew:!worn.has(coreKey(l.items))})),lk=new Set([...proven,...looks].map(l=>coreKey(l.ids)));
   const pool=Object.entries(best).filter(e=>!lk.has(e[0])).map(e=>e[1]).sort((a,b)=>b.s-a.s),out=[],n={};
   while(pool.length&&out.length<30){let bi=0,bs=-1e9;pool.forEach((o,i)=>{const v=o.s-2*(n[o.j.id]||0);if(v>bs){bs=v;bi=i}});const o=pool.splice(bi,1)[0];n[o.j.id]=(n[o.j.id]||0)+1;out.push(fin(o))}
-  return [...looks,...out]}
+  return [...proven,...looks,...out]}
 const favs=()=>{try{return JSON.parse(localStorage.getItem('hq-fav')||'[]')}catch(e){return[]}};
 const HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5a4 4 0 0 1 8 1.5c0 6-8 11-8 11z"/></svg>';
 function layHTML(ids){const it=ids.map(kById).filter(Boolean),big=c=>['jersey','outer','bibs'].includes(c),sm=it.filter(i=>!big(i.cat));
   return `<div class="lay">${it.filter(i=>big(i.cat)).map(i=>kTile(i)).join('')}${sm.length?`<div class="sm">${sm.map(i=>kTile(i)).join('')}</div>`:''}</div>`}
 function advice(o,t){const m=[];
-  if(o.why)m.push(o.why);
+  if(o.why)m.push(o.why);else{const c=KIT.log.find(l=>['cold','cool'].includes(l.verdict)&&l.temp>=t&&coreKey(l.items)===coreKey(o.ids)&&l.items.filter(i=>['arms','base'].includes(kById(i)?.cat)).sort().join()===o.ids.filter(i=>['arms','base'].includes(kById(i)?.cat)).sort().join());if(c)m.push(`You were ${c.verdict==='cold'?'too':'slightly'} cold in this at ${c.temp} °C.`)}
   if(o.d<0){const own=c=>KIT.items.some(i=>i.cat===c),miss=[!own('arms')&&'arm warmers',!own('base')&&'base layer',!KIT.items.some(i=>i.cat==='jersey'&&i.long)&&'long-sleeve jersey'].filter(Boolean);m.push(`Up top this is ${-o.d===1?'one layer':-o.d+' layers'} light for ${t} °C. ${miss.length?`The closet has no ${miss.join(', ').replace(/, ([^,]*)$/,' or $1')} yet.`:'It is the closest your closet gets.'}`)}
   if(o.d>0)m.push('Slightly warm up top. Plan to open or stow a layer.');
   if(o.ld<0)m.push('Legs are on the light side.');if(o.ld>0)m.push('Legs are slightly warm for this.');
