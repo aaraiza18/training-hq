@@ -599,7 +599,7 @@ const coreKey=ids=>ids.filter(i=>['jersey','outer','bibs'].includes(kById(i)?.ca
 function outfits(t){
   const by=c=>KIT.items.filter(i=>i.cat===c),opt=c=>[null,...by(c)],nt=needTop(t),nl=needLeg(t),worn=new Set(KIT.log.map(l=>coreKey(l.items))),best={};
   const legs=[];for(const b of by('bibs'))for(const l of b.long?[null]:opt('legs')){const w=b.warm+(l?.warm||0);legs.push({it:[b,l],d:w-nl})}
-  for(const j of by('jersey'))for(const o of opt('outer'))for(const a of j.long?[null]:opt('arms'))for(const u of opt('base')){
+  for(const j of by('jersey').filter(j=>!j.long||t<21))for(const o of opt('outer'))for(const a of j.long?[null]:opt('arms'))for(const u of opt('base')){
     const top=[j,o,a,u],d=top.reduce((p,x)=>p+(x?.warm||0),0)-nt;if(d>1)continue;
     for(const g of legs){if(g.d>1)continue;const it=[...top,...g.it].filter(Boolean);
       let s=-3*Math.abs(d)-2*Math.abs(g.d);const main=[j,o,g.it[0],g.it[1],a].filter(Boolean);
