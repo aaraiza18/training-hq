@@ -176,6 +176,7 @@ section[hidden],.card[hidden],.lock[hidden],.more[hidden],.foot[hidden]{display:
 .wd-stage{background:light-dark(#d9dfe6,#aab2bc);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:6px;border:0;width:100%;cursor:pointer}
 .wd-stage svg{display:block;width:100%;height:auto;max-height:230px}
 .wd-look{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px}.wd-look.big{grid-template-columns:minmax(0,1fr)}.wd-look.big .wd-stage svg{max-height:560px}
+.th{display:flex;gap:4px;margin:12px 0 4px;background:var(--fill);border-radius:10px;padding:8px 6px}.th span{flex:1 1 0;min-width:0;text-align:center;font-size:12px;color:var(--mute)}.th b{display:block;color:var(--ink);font-size:16px;margin-top:2px}
 .wd-look h3{font-size:16px;margin:0}.wd-look p{margin:6px 0 0;font-size:15px}
 .wd-list{list-style:none;margin:8px 0 0;padding:0;font-size:14px}.wd-list li{padding:2px 0}
 .wd-grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
@@ -363,7 +364,7 @@ function strm(id){const S=D.maps?.s?.[id];if(!S)return '';const W=300,H=90,L=0;l
   return `<div class="legend">${ser.map(x=>`<span><i style="background:${x[1]}"></i>${x[2]==='W'?'Power':'Heart rate'}</span>`).join('')}</div><svg class="strm" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${g}</svg>`}
 function actDetail(a,W){const link=!a.nolink&&/^\d+$/.test(String(a.id)),poly=D.maps?.m?.[a.id];
   const kv=(l,v)=>`<div>${esc(l)}<b class="n">${esc(v)}</b></div>`;
-  return `<div class="kv">${kv('Distance',(a.m/1000).toFixed(1)+' km')}${kv('Moving time',hm(a.s))}${kv(a.sport==='Run'?'Pace':'Avg speed',spd(a))}${kv('Avg power',a.w&&a.sport!=='Run'?(a.est?'≈':'')+a.w+' W':'–')}${kv('Avg heart rate',a.hr?(a.est?'≈':'')+a.hr+' bpm':'–')}${kv('Elevation',a.elev!=null?a.elev+' m':'–')}${a.hrmax?kv('Max heart rate',a.hrmax+' bpm'):''}${a.temp!=null?kv('Temperature',a.temp+' °C'):''}</div>${strm(a.id)}${wornOn(a.id)}${poly?mapHTML(poly,W):''}${link?`<a href="https://www.strava.com/activities/${esc(a.id)}" target="_blank" rel="noopener">Open in Strava ›</a>`:''}`}
+  return `<div class="kv">${kv('Distance',(a.m/1000).toFixed(1)+' km')}${kv('Moving time',hm(a.s))}${kv(a.sport==='Run'?'Pace':'Avg speed',spd(a))}${kv('Avg power',a.w&&a.sport!=='Run'?(a.est?'≈':'')+a.w+' W':'–')}${kv('Avg heart rate',a.hr?(a.est?'≈':'')+a.hr+' bpm':'–')}${kv('Elevation',a.elev!=null?a.elev+' m':'–')}${a.hrmax?kv('Max heart rate',a.hrmax+' bpm'):''}${trng(a.id)?kv('Temperature',trng(a.id).replace(' to ','–')):a.temp!=null?kv('Temperature',a.temp+' °C'):''}</div>${strm(a.id)}${thours(a.id)}${wornOn(a.id)}${poly?mapHTML(poly,W):''}${link?`<a href="https://www.strava.com/activities/${esc(a.id)}" target="_blank" rel="noopener">Open in Strava ›</a>`:''}`}
 document.addEventListener('click',e=>{const b=e.target.closest('button.act');if(!b)return;const p=b.nextElementSibling;if(!p||!p.classList.contains('ad'))return;
   const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',open);b.querySelector('.go').textContent=open?'⌃':'⌄';
   if(open&&!p.innerHTML){const a=ABY()[b.dataset.id];if(a)p.innerHTML=actDetail(a,Math.max(240,Math.round(b.getBoundingClientRect().width)))}});
@@ -595,8 +596,8 @@ const TYPES={
 const PATS=['solid','band','stripes','vertical-stripes','center-stripe','side-panels','two-tone','shoulders','gradient','dots','sash'];
 /* left half of each shape, open at the center line; the right half is mirrored */
 const P={
- torso:'M100.5 87Q92 86 87 79Q77 87 62 91Q59 105 65 126Q71 150 71 178Q70 205 69 230Q84 234 100.5 234',
- vest:'M100.5 87Q92 86 86 78Q76 87 65 91Q62 108 67 126Q71 150 70 178Q69 208 67 234Q84 239 100.5 239',
+ torso:'M100.5 87Q92 86 87 79Q77 87 62 91Q59 105 65 126Q70.500 150 70 176Q69 202 64.200 224Q63.500 230.500 65.500 232Q82 237.500 100.5 238',
+ vest:'M100.5 87Q92 86 86 78Q76 87 65 91Q62 108 67 126Q71 150 69.500 176Q68.500 204 63.200 227Q62.500 234 65 236Q82 242 100.5 242',
  tank:'M100.5 104Q90 102 87 85L74 89Q70 108 66 124Q72 150 72 178Q71 205 70 226L100.5 229',
  basebody:'M100.5 95Q90 94 86 84Q76 89 63 93Q61 106 66 126Q72 150 72 178Q71 205 70 226L100.5 229',
  ss:'M63 91Q49 95 45 117L39 148Q49 154 60 153L66 126Q65 104 63 91Z',
@@ -671,7 +672,8 @@ const tube=g=>part('M100.5 70Q90 70 83.500 66.500Q80.800 73 80.800 82Q80.500 89 
 const HEADFIT={'cycling-cap':'translate(100 33)scale(.89 .93)translate(-100 -33)','thermal-cap':'translate(100 36)scale(.92 .95)translate(-100 -36)','headband':'translate(100 35)scale(.89 .95)translate(-100 -35)'};
 function figure(items,peel=0){const hide=peel===2?['outer','jersey']:peel===1?['outer']:[],S=i=>TYPES[i.type][0];
   const it=items.filter(i=>i&&TYPES[i.type]&&!hide.includes(S(i))).sort((a,b)=>ORD.indexOf(S(a))-ORD.indexOf(S(b))||(a.type<b.type?1:-1)),jk=it.filter(i=>i.type==='jacket');
-  const on=it.filter(i=>i.type!=='jacket'&&S(i)!=='head').map(i=>i.type==='vest'||(i.type==='jersey-long'&&it.some(j=>j.type==='jersey-short'))?openVest(i):i.type==='gaiter'?tube(i):garment(i)).join('');
+  const hemShade=`<g fill="#0b0d12" fill-opacity=".2" transform="translate(2 3.500)scale(.98 1)">${mir(P.torso)}</g>`;
+  const on=it.filter(i=>i.type!=='jacket'&&S(i)!=='head').map(i=>(S(i)==='jersey'?hemShade:'')+(i.type==='vest'||(i.type==='jersey-long'&&it.some(j=>j.type==='jersey-short'))?openVest(i):i.type==='gaiter'?tube(i):garment(i))).join('');
   const head=`<g transform="translate(100 80)scale(1.12)translate(-100 -65)"><ellipse cx="100" cy="40" rx="19" ry="25" fill="${SKIN}"/>${it.filter(i=>S(i)==='head').map(i=>`<g transform="${HEADFIT[i.type]}">${garment(i)}</g>`).join('')}</g>`;
   const side=jk.map((i,n)=>`<g transform="translate(130 ${215+n*105})scale(.6)">${garment(i)}</g>`).join('');
   return `<svg viewBox="12 14 ${jk.length?226:176} 462" role="img" aria-label="${esc('Figure wearing '+(it.map(i=>i.name).join(', ')||'nothing yet'))}">${BODY()}${on}${head}${side}</svg>`}
@@ -679,23 +681,31 @@ const thumb=i=>`<svg viewBox="${(TYPES[i.type]?.[2]||[0,0,200,480]).join(' ')}" 
 
 /*GARMENTS-END*/
 return {SLOTS,TYPES,figure,thumb}})();
-const WD={ok:false,err:'',items:{},wears:[],tab:'looks',near:null,item:'',slots:['jersey','bibs'],pick:{},worn:false,n:6};
+const WD={temps:{},ok:false,err:'',items:{},wears:[],tab:'looks',near:null,item:'',slots:['jersey','bibs'],pick:{},worn:false,n:6};
 const FEEL={cold:'Too cold',cool:'Slightly cold',good:'Just right',warm:'Too warm'},WARMTH={light:'Lightweight',mid:'Midweight',thermal:'Thermal',deep:'Warmest'};
 const wslot=i=>WG.TYPES[i?.type]?.[0],wkit=w=>(w.items||[]).map(k=>WD.items[k]).filter(Boolean),wall=s=>Object.values(WD.items).filter(i=>!i.archived&&wslot(i)===s).sort((a,b)=>a.name.localeCompare(b.name));
 const wlist=w=>{const o=WG.SLOTS.map(s=>s[0]);return `<ul class="wd-list">${wkit(w).sort((a,b)=>o.indexOf(wslot(a))-o.indexOf(wslot(b))).map(i=>`<li>${esc(i.name)}</li>`).join('')}</ul>`};
+/* temperature along the ride, from the bike computer: [[minute, deg C], ...] */
+const tser=id=>{const t=WD.temps[id];return Array.isArray(t)&&t.length>3?t:null};
+function tlohi(id){const t=tser(id);if(!t)return null;const v=t.map(x=>x[1]);return[Math.min(...v),Math.max(...v)]}
+function trng(id){const r=tlohi(id);return r?r[0]===r[1]?r[0]+' °C':`${r[0]} to ${r[1]} °C`:''}
+function thours(id){const t=tser(id);if(!t)return '';const E=t[t.length-1][0],step=E<100?30:60,at=m=>t.reduce((b,x)=>Math.abs(x[0]-m)<Math.abs(b[0]-m)?x:b)[1],P=[['Start',t[0][1]]];
+  for(let m=step;m<E-step*.4;m+=step)P.push([step===60?m/60+' h':m<60?m+' min':m===60?'1 h':'1 h '+(m-60),at(m)]);P.push(['End',t[t.length-1][1]]);
+  return `<div class="th" role="group" aria-label="Temperature during the ride">${P.map(([l,v])=>`<span>${esc(l)}<b class="n">${esc(v)}°</b></span>`).join('')}</div>`}
+const wtemp=w=>trng(w.ride)||(w.temp!=null?Math.round(w.temp)+' °C':''),wdist=(w,n)=>{const r=tlohi(w.ride);return r?n<r[0]?r[0]-n:n>r[1]?n-r[1]:0:w.temp==null?99:Math.abs(w.temp-n)},wmid=w=>{const t=tser(w.ride);return t?t.reduce((a,x)=>a+x[1],0)/t.length:w.temp??99};
 const wfeel=w=>FEEL[w.feel]?`<p><b style="color:${w.feel==='good'?'var(--up)':'var(--down)'}">${FEEL[w.feel]}</b></p>`:'';
 const wlook=(w,head)=>`<div class="wd-look"><button class="wd-stage" data-big aria-label="Make the drawing larger or smaller">${WG.figure(wkit(w))}</button><div>${head}${wfeel(w)}${w.note?`<p class="meta">${esc(w.note)}</p>`:''}${wlist(w)}</div></div>`;
 function wornOn(id){const w=WD.wears.find(x=>(x.ride&&x.ride===String(id))||(x.also||[]).includes(String(id)));return w?`<h3 style="font-size:15px;margin:12px 0 8px">What you wore</h3>${wlook(w,'')}<div style="height:10px"></div>`:''}
-const whead=w=>`<h3>${esc(fmt(pd(w.date),{weekday:'short',month:'short',day:'numeric',year:pd(w.date).getFullYear()!==today.getFullYear()?'numeric':undefined}))}</h3><div class="meta n">${[w.temp!=null?Math.round(w.temp)+' °C':'',w.km?Math.round(w.km)+' km':'',w.name].filter(Boolean).map(esc).join(' · ')}</div>`;
+const whead=w=>`<h3>${esc(fmt(pd(w.date),{weekday:'short',month:'short',day:'numeric',year:pd(w.date).getFullYear()!==today.getFullYear()?'numeric':undefined}))}</h3><div class="meta n">${[wtemp(w),w.km?Math.round(w.km)+' km':'',w.name].filter(Boolean).map(esc).join(' · ')}</div>`;
 function whsl(h){const [r,g,b]=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255),x=Math.max(r,g,b),d=x-Math.min(r,g,b);return{h:!d?0:60*(x===r?((g-b)/d+6)%6:x===g?(b-r)/d+2:(r-g)/d+4),c:d}}
 function wgoes(a,b){if(!a.main||!b.main)return 0;const x=whsl(a.main),y=whsl(b.main),d=Math.min(Math.abs(x.h-y.h),360-Math.abs(x.h-y.h));return x.c<.15||y.c<.15?1:d<25?2:d>150?1:d<55?0:-2}
 function renderWardrobe(){if($('#v-wardrobe').hidden)return;const B=$('#wd-body');$$('#wd-tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===WD.tab));
   if(!WD.ok){B.innerHTML=`<div class="card"><p class="empty">${esc(WD.err||'Loading your wardrobe…')}</p></div>`;return}
   $('#wd-sub').textContent=`${WD.wears.length} outfits · ${Object.values(WD.items).filter(i=>!i.archived).length} pieces`;
   const opts=(L,v)=>L.map(i=>`<option value="${esc(i.id)}"${v===i.id?' selected':''}>${esc(i.name)}</option>`).join('');
-  if(WD.tab==='looks'){let L=WD.wears.filter(w=>!WD.item||w.items.includes(WD.item));if(WD.near!=null)L=L.filter(w=>w.temp!=null&&Math.abs(w.temp-WD.near)<=4).sort((a,b)=>Math.abs(a.temp-WD.near)-Math.abs(b.temp-WD.near));
+  if(WD.tab==='looks'){let L=WD.wears.filter(w=>!WD.item||w.items.includes(WD.item));if(WD.near!=null)L=L.filter(w=>wdist(w,WD.near)<=2).sort((a,b)=>wdist(a,WD.near)-wdist(b,WD.near)||Math.abs(wmid(a)-WD.near)-Math.abs(wmid(b)-WD.near));
     B.innerHTML=`<div class="card"><div class="ch"><h2>What did I wear around…</h2></div><div class="chips" role="group" aria-label="Temperature">${[null,0,5,10,15,20,25,30].map(t=>`<button data-near="${t??''}" aria-pressed="${WD.near===t}">${t==null?'Any':t+' °C'}</button>`).join('')}</div><div class="wd-sel"><select id="wd-item" aria-label="With this piece"><option value="">With any piece</option>${WG.SLOTS.map(([s,l])=>{const x=wall(s);return x.length?`<optgroup label="${l}">${opts(x,WD.item)}</optgroup>`:''}).join('')}</select></div></div>`+
-      (L.slice(0,40).map(w=>`<div class="card">${wlook(w,whead(w))}</div>`).join('')||`<div class="card"><p class="empty">No outfit logged ${WD.near!=null?`within 4 degrees of ${WD.near} °C`:'with that'} yet. Tell your coach what you wore and it shows up here.</p></div>`)}
+      (L.slice(0,40).map(w=>`<div class="card">${wlook(w,whead(w))}${thours(w.ride)}</div>`).join('')||`<div class="card"><p class="empty">No outfit logged ${WD.near!=null?`within 2 degrees of ${WD.near} °C`:'with that'} yet. Tell your coach what you wore and it shows up here.</p></div>`)}
   else if(WD.tab==='closet'){const n={};WD.wears.forEach(w=>w.items.forEach(i=>n[i]=(n[i]||0)+1));
     B.innerHTML=WG.SLOTS.map(([s,l])=>{const x=wall(s);return x.length?`<div class="card"><div class="ch"><h2>${l}</h2><span class="s">${x.length}</span></div><div class="wd-grid">${x.map(i=>`<button class="wd-tile" data-piece="${esc(i.id)}"><span class="wd-stage">${WG.thumb(i)}</span>${esc(i.name)}<small>${[WARMTH[i.warm],n[i.id]?`Worn ${n[i.id]}×`:''].filter(Boolean).join(' · ')}</small></button>`).join('')}</div></div>`:''}).join('')}
   else{let C=WD.slots.length>1?[[]]:[];for(const s of WD.slots){const o=WD.items[WD.pick[s]]?[WD.items[WD.pick[s]]]:wall(s),q=[];for(const c of C){for(const i of o)q.push([...c,i]);if(q.length>30000)break}C=q}
@@ -703,7 +713,7 @@ function renderWardrobe(){if($('#v-wardrobe').hidden)return;const B=$('#wd-body'
     B.innerHTML=`<div class="card"><div class="ch"><h2>Compare 2 or 3 kinds</h2></div><div class="chips" role="group" aria-label="Kinds of clothing">${WG.SLOTS.filter(([s])=>wall(s).length).map(([s,l])=>`<button data-slot="${s}" aria-pressed="${WD.slots.includes(s)}">${l}</button>`).join('')}</div><div class="wd-sel">${WD.slots.map(s=>`<select data-pick="${s}" aria-label="${esc(WG.SLOTS.find(x=>x[0]===s)[1])}"><option value="">Any: ${esc(WG.SLOTS.find(x=>x[0]===s)[1].toLowerCase())}</option>${opts(wall(s),WD.pick[s])}</select>`).join('')}</div><div class="seg" style="grid-template-columns:repeat(2,1fr);margin:0"><button data-worn="0" aria-pressed="${!WD.worn}">Never worn together</button><button data-worn="1" aria-pressed="${WD.worn}">Worn together</button></div></div>
       <p class="foot" style="margin:0 4px 10px">${WD.slots.length<2?'Pick at least two kinds.':`${R.length} of ${A.length} combinations${WD.worn||R.length<2?'':', best color matches first'}`}</p>`+R.slice(0,WD.n).map(x=>`<div class="card"><div class="wd-look"><button class="wd-stage" data-big aria-label="Make the drawing larger or smaller">${WG.figure([...x.c])}</button><div><h3>${x.c.map(i=>esc(i.name)).join(' + ')}</h3><p class="meta">${x.n?`Worn together ${x.n}×`:'Never worn together'}</p></div></div></div>`).join('')+(R.length>WD.n?'<button class="more" data-more>Show 6 more</button>':'')}}
 function wpiece(id){const i=WD.items[id];if(!i)return;const L=WD.wears.filter(w=>w.items.includes(id)),d=$('#wd-dlg');
-  d.innerHTML=`<h2>${esc(i.name)}</h2><div class="wd-stage">${WG.thumb(i)}</div><p class="note" style="margin-top:12px"><b>${esc([WARMTH[i.warm],i.block==='wind'?'Blocks wind':''].filter(Boolean).join(' · '))}</b></p>${i.note?`<p class="note">${esc(i.note)}</p>`:''}<p class="meta" style="margin-top:10px">${L.length?`Worn ${L.length}×: `+L.slice(0,12).map(w=>esc(fmt(pd(w.date),{month:'short',day:'numeric'}))+(w.temp!=null?` (${esc(Math.round(w.temp))} °C)`:'')).join(', '):'No ride logged with it yet.'}</p><button class="x" type="button">Close</button>`;d.showModal()}
+  d.innerHTML=`<h2>${esc(i.name)}</h2><div class="wd-stage">${WG.thumb(i)}</div><p class="note" style="margin-top:12px"><b>${esc([WARMTH[i.warm],i.block==='wind'?'Blocks wind':''].filter(Boolean).join(' · '))}</b></p>${i.note?`<p class="note">${esc(i.note)}</p>`:''}<p class="meta" style="margin-top:10px">${L.length?`Worn ${L.length}×: `+L.slice(0,12).map(w=>esc(fmt(pd(w.date),{month:'short',day:'numeric'}))+(wtemp(w)?` (${esc(wtemp(w))})`:'')).join(', '):'No ride logged with it yet.'}</p><button class="x" type="button">Close</button>`;d.showModal()}
 $('#wd-dlg').addEventListener('click',e=>{if(e.target.id==='wd-dlg'||e.target.closest('.x'))$('#wd-dlg').close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(b)b.closest('.wd-look').classList.toggle('big')});
 $('#wd-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){WD.tab=b.dataset.w;renderWardrobe();window.scrollTo(0,0)}});
@@ -712,7 +722,7 @@ $('#wd-body').addEventListener('click',e=>{const b=e.target.closest('button');if
   else if(x.slot){WD.n=6;if(WD.slots.includes(x.slot))WD.slots=WD.slots.filter(s=>s!==x.slot);else{if(WD.slots.length>2)WD.slots.pop();const o=[...WD.slots,x.slot];WD.slots=WG.SLOTS.map(s=>s[0]).filter(s=>o.includes(s))}}else return;renderWardrobe()});
 $('#wd-body').addEventListener('change',e=>{const t=e.target;if(t.id==='wd-item')WD.item=t.value;else if(t.dataset.pick){WD.pick[t.dataset.pick]=t.value;WD.n=6}else return;renderWardrobe()});
 async function loadWardrobe(){try{const v=await getVer(),r=await fetch('wardrobe.enc.json?v='+(v||Date.now()));if(!r.ok)throw 0;const w=await unlock(PASS,await r.json());
-  for(const k in w.items)w.items[k].id=k;WD.items=w.items;WD.wears=w.wears.map(x=>({...x,items:x.items||[]}));WD.ok=true;WD.err=''}catch(e){if(!WD.ok)WD.err='Could not load the wardrobe. Tap the refresh button to try again.'}
+  for(const k in w.items)w.items[k].id=k;WD.items=w.items;WD.wears=w.wears.map(x=>({...x,items:x.items||[]}));WD.temps=w.temps||{};WD.ok=true;WD.err='';if(!$('button.act[aria-expanded=true]'))renderAll()}catch(e){if(!WD.ok)WD.err='Could not load the wardrobe. Tap the refresh button to try again.'}
   renderWardrobe()}
 
 function renderAll(){renderToday();renderCal();renderProgress();renderPlan();
