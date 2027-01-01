@@ -580,7 +580,7 @@ function renderPlan(){
 const WG=(()=>{const HEX=/^#[0-9a-f]{6}$/i,hex=(v,d)=>HEX.test(v||'')?v.toLowerCase():d,num=(v,a,b,d)=>Number.isFinite(+v)&&v!==''&&v!=null?Math.min(b,Math.max(a,+v)):d;
 /*GARMENTS-START*/
 /* ---------- garments ---------- */
-const SLOTS=[['head','Head'],['neck','Neck'],['outer','Jacket or vest'],['jersey','Jersey'],['base','Base layer'],['arms','Arm warmers'],['gloves','Gloves'],['bibs','Bibs'],['legs','Leg warmers'],['socks','Socks']];
+const SLOTS=[['head','Head'],['neck','Neck'],['outer','Jacket or vest'],['jersey','Jersey'],['base','Base layer'],['arms','Arms'],['gloves','Gloves'],['bibs','Bibs'],['legs','Leg warmers'],['socks','Socks']];
 const SN=Object.fromEntries(SLOTS);
 /* type: slot, label, thumbnail viewBox, [top,bottom] for patterns */
 const TYPES={
